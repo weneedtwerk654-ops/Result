@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>University of Agriculture Faisalabad - Result Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      text-align: center;
+      padding: 50px;
+    }
+    h1 {
+      color: #004b23;
+    }
+    input, button {
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+    .result-box {
+      margin-top: 30px;
+      display: none;
+    }
+    .result-box img {
+      max-width: 100%;
+      border: 2px solid #333;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+    footer {
+      margin-top: 50px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>University of Agriculture Faisalabad</h1>
+  <p>Enter your Roll Number to view your result:</p>
+
+  <input type="text" id="rollNumber" placeholder="Enter Roll Number">
+  <button onclick="checkResult()">Check Result</button>
+
+  <div class="result-box" id="resultBox">
+    <h2>Your Result:</h2>
+    <img id="resultImage" src="" alt="Result Marksheet">
+  </div>
+
+  <footer>Developed by Ahsan Shafiq</footer>
+
+  <script>
+    function checkResult() {
+      const roll = document.getElementById("rollNumber").value.trim().toLowerCase();
+      const box = document.getElementById("resultBox");
+      const img = document.getElementById("resultImage");
+
+      if (roll === "2024-ag-8326") {
+        img.src = "result.jpg"; // <-- your uploaded image file name
+        box.style.display = "block";
+      } else {
+        box.style.display = "block";
+        img.src = "";
+        box.innerHTML = "<p style='color:red; font-weight:bold;'>❌ Result not found. Please check your roll number.</p>";
+      }
+    }
+  </script>
+
+</body>
+</html>
